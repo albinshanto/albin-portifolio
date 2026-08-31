@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="ALBIN A S — Portfolio">
+<title>ALBIN A S — Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#07090d;
+  --panel:rgba(255,255,255,.055);
+  --panel-2:rgba(255,255,255,.08);
+  --text:#f7f7fb;
+  --muted:#9da5b5;
+  --line:rgba(255,255,255,.11);
+  --accent:#ff5b35;
+  --accent-2:#ff9a62;
+  --max:1180px;
+}
+
+html.light{
+  --bg:#f7f8fb;
+  --panel:rgba(0,0,0,.045);
+  --panel-2:rgba(0,0,0,.07);
+  --text:#111827;
+  --muted:#64748b;
+  --line:rgba(15,23,42,.11);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,
+  "Segoe UI",sans-serif;
+
+  background:
+    radial-gradient(
+      circle at 75% 15%,
+      rgba(255,91,53,.13),
+      transparent 28%
+    ),
+    var(--bg);
+
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  transition:.35s;
+}
+
+a{
+  color:inherit;
+}
+
+.wrap{
+  width:min(var(--max),92%);
+  margin:auto;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.nav{
+  position:fixed;
+  inset:18px 0 auto;
+  z-index:50;
+}
+
+.nav-inner{
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:0 18px;
+
+  border:1px solid var(--line);
+  border-radius:18px;
+
+  background:rgba(7,9,13,.72);
+
+  backdrop-filter:blur(18px);
+
+  box-shadow:0 12px 40px rgba(0,0,0,.18);
+}
+
+.light .nav-inner{
+  background:rgba(247,248,251,.76);
+}
+
+.logo{
+  font-weight:900;
+  font-size:1.2rem;
+  text-decoration:none;
+  letter-spacing:-.04em;
+}
+
+.logo span{
+  color:var(--accent);
+}
+
+.links{
+  display:flex;
+  gap:6px;
+  list-style:none;
+}
+
+.links a{
+  display:block;
+
+  padding:9px 13px;
+
+  border-radius:12px;
+
+  text-decoration:none;
+
+  color:var(--muted);
+
+  font-size:.92rem;
+  font-weight:700;
+
+  transition:.25s;
+}
+
+.links a:hover,
+.links a.active{
+  color:var(--text);
+  background:var(--panel-2);
+}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.icon-btn,
+.menu-btn{
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--text);
+
+  width:40px;
+  height:40px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-size:1.05rem;
+}
+
+.menu-btn{
+  display:none;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  min-height:100vh;
+
+  display:grid;
+  place-items:center;
+
+  padding:130px 0 80px;
+}
+
+.hero-grid{
+  display:grid;
+
+  grid-template-columns:.9fr 1.1fr;
+
+  gap:80px;
+
+  align-items:center;
+}
+
+.eyebrow{
+  color:var(--accent);
+
+  font-weight:800;
+
+  letter-spacing:.14em;
+
+  text-transform:uppercase;
+
+  font-size:.78rem;
+
+  margin-bottom:14px;
+}
+
+h1{
+  font-size:clamp(3.5rem,8vw,7.3rem);
+
+  line-height:.88;
+
+  letter-spacing:-.075em;
+
+  font-weight:950;
+}
+
+h1 span{
+  color:var(--accent);
+}
+
+.lead{
+  font-size:1.1rem;
+
+  color:var(--muted);
+
+  max-width:620px;
+
+  margin:26px 0 30px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:8px;
+
+  padding:13px 19px;
+
+  border-radius:13px;
+
+  text-decoration:none;
+
+  font-weight:800;
+
+  border:1px solid var(--line);
+
+  transition:.25s;
+}
+
+.btn.primary{
+  background:var(--accent);
+
+  border-color:var(--accent);
+
+  color:#fff;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+}
+
+
+/* =========================
+   PROFILE IMAGE
+========================= */
+
+.visual{
+  position:relative;
+}
+
+.portrait{
+  position:relative;
+
+  max-width:480px;
+
+  margin:auto;
+
+  border-radius:30px;
+
+  overflow:hidden;
+
+  border:1px solid var(--line);
+
+  background:var(--panel);
+
+  box-shadow:0 35px 100px rgba(0,0,0,.35);
+
+  transform:rotate(2deg);
+
+  transition:.4s;
+}
+
+.portrait:hover{
+  transform:rotate(0) translateY(-6px);
+}
+
+.portrait img{
+  display:block;
+
+  width:100%;
+
+  height:570px;
+
+  object-fit:cover;
+}
+
+.glow{
+  position:absolute;
+
+  width:240px;
+  height:240px;
+
+  border-radius:50%;
+
+  background:var(--accent);
+
+  filter:blur(90px);
+
+  opacity:.28;
+
+  right:-50px;
+  bottom:-50px;
+
+  z-index:-1;
+}
+
+
+/* =========================
+   SOCIAL
+========================= */
+
+.social{
+  display:flex;
+
+  gap:9px;
+
+  margin-top:26px;
+}
+
+.social a{
+  width:42px;
+  height:42px;
+
+  display:grid;
+  place-items:center;
+
+  border:1px solid var(--line);
+
+  border-radius:12px;
+
+  text-decoration:none;
+
+  color:var(--muted);
+
+  font-size:1.2rem;
+
+  transition:.25s;
+}
+
+.social a:hover{
+  color:#fff;
+
+  background:var(--accent);
+
+  border-color:var(--accent);
+
+  transform:translateY(-3px);
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+  padding:110px 0;
+
+  border-top:1px solid var(--line);
+}
+
+.section-head{
+  display:flex;
+
+  justify-content:space-between;
+
+  gap:30px;
+
+  align-items:end;
+
+  margin-bottom:38px;
+}
+
+.kicker{
+  font-size:.75rem;
+
+  text-transform:uppercase;
+
+  letter-spacing:.16em;
+
+  color:var(--accent);
+
+  font-weight:900;
+}
+
+.section-head h2{
+  font-size:clamp(2.3rem,5vw,4.3rem);
+
+  line-height:.95;
+
+  letter-spacing:-.06em;
+
+  margin-top:8px;
+}
+
+.section-head p{
+  max-width:470px;
+
+  color:var(--muted);
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+  background:var(--panel);
+
+  border:1px solid var(--line);
+
+  border-radius:22px;
+
+  padding:28px;
+
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+
+  background:var(--panel-2);
+}
+
+.card p{
+  color:var(--muted);
+}
+
+.card p+p{
+  margin-top:16px;
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-grid{
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:18px;
+}
+
+
+/* =========================
+   SKILLS
+========================= */
+
+.skills{
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:10px;
+}
+
+.skill{
+  padding:10px 14px;
+
+  border:1px solid var(--line);
+
+  border-radius:999px;
+
+  background:var(--panel);
+
+  font-weight:700;
+
+  color:var(--muted);
+}
+
+
+/* =========================
+   PROJECTS
+========================= */
+
+.projects{
+  display:grid;
+
+  grid-template-columns:repeat(2,1fr);
+
+  gap:18px;
+}
+
+.project{
+  min-height:310px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:space-between;
+}
+
+.tag{
+  color:var(--accent);
+
+  font-size:.75rem;
+
+  font-weight:900;
+
+  letter-spacing:.1em;
+
+  text-transform:uppercase;
+}
+
+.project h3{
+  font-size:1.65rem;
+
+  letter-spacing:-.03em;
+
+  margin:14px 0;
+}
+
+.project p{
+  color:var(--muted);
+}
+
+.project-link{
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:8px;
+
+  margin-top:24px;
+
+  color:var(--text);
+
+  font-weight:800;
+
+  text-decoration:none;
+}
+
+.project-link:hover{
+  color:var(--accent);
+}
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-box{
+  display:grid;
+
+  grid-template-columns:1fr auto;
+
+  align-items:center;
+
+  gap:30px;
+
+  padding:38px;
+
+  border:1px solid var(--line);
+
+  border-radius:26px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--panel),
+      transparent
+    );
+}
+
+.contact-box h3{
+  font-size:clamp(2rem,4vw,3.5rem);
+
+  line-height:1;
+
+  letter-spacing:-.05em;
+}
+
+.contact-list{
+  display:grid;
+
+  gap:10px;
+
+  color:var(--muted);
+}
+
+.contact-list a{
+  text-decoration:none;
+}
+
+.contact-list a:hover{
+  color:var(--accent);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  padding:30px 0;
+
+  color:var(--muted);
+
+  font-size:.9rem;
+}
+
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+.reveal{
+  opacity:0;
+
+  transform:translateY(24px);
+
+  transition:.7s ease;
+}
+
+.reveal.show{
+  opacity:1;
+
+  transform:none;
+}
+
+
+/* =========================
+   TABLET / MOBILE
+========================= */
+
+@media(max-width:850px){
+
+  .links{
+    display:none;
+  }
+
+  .menu-btn{
+    display:block;
+  }
+
+  .nav.open .links{
+
+    display:flex;
+
+    position:absolute;
+
+    top:72px;
+
+    left:0;
+
+    right:0;
+
+    flex-direction:column;
+
+    padding:12px;
+
+    background:rgba(7,9,13,.94);
+
+    border:1px solid var(--line);
+
+    border-radius:18px;
+  }
+
+  .light .nav.open .links{
+    background:rgba(247,248,251,.96);
+  }
+
+  .hero-grid,
+  .about-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero{
+    padding-top:125px;
+  }
+
+  .visual{
+    order:-1;
+  }
+
+  .portrait img{
+    height:430px;
+  }
+
+  .projects{
+    grid-template-columns:1fr;
+  }
+
+  .section-head{
+    display:block;
+  }
+
+  .section-head p{
+    margin-top:18px;
+  }
+
+  .contact-box{
+    grid-template-columns:1fr;
+  }
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media(max-width:520px){
+
+  .wrap{
+    width:min(92%,440px);
+  }
+
+  .hero{
+    padding-bottom:50px;
+  }
+
+  .portrait img{
+    height:380px;
+  }
+
+  .actions{
+    flex-direction:column;
+  }
+
+  .btn{
+    justify-content:center;
+  }
+
+  .nav-inner{
+    padding:0 12px;
+  }
+
+  section{
+    padding:80px 0;
+  }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<header class="nav">
+
+  <div class="wrap nav-inner">
+
+    <a class="logo" href="#home">
+      ALBIN A S<span>.</span>
+    </a>
+
+
+    <nav>
+
+      <ul class="links">
+
+        <li>
+          <a class="active" href="#home">
+            Home
+          </a>
+        </li>
+
+        <li>
+          <a href="#about">
+            About
+          </a>
+        </li>
+
+        <li>
+          <a href="#skills">
+            Skills
+          </a>
+        </li>
+
+        <li>
+          <a href="#projects">
+            Projects
+          </a>
+        </li>
+
+        <li>
+          <a href="#contact">
+            Contact
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+
+    <div class="nav-actions">
+
+      <button
+        id="theme"
+        class="icon-btn"
+        aria-label="Toggle theme"
+      >
+        ☀
+      </button>
+
+      <button
+        class="menu-btn"
+        aria-label="Open menu"
+      >
+        ☰
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<main>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section id="home" class="hero">
+
+  <div class="wrap hero-grid">
+
+
+    <div class="reveal">
+
+      <div class="eyebrow">
+        Portfolio / 2026
+      </div>
+
+
+      <h1>
+
+        <span>ALBIN</span>
+
+        <br>
+
+        A S
+
+      </h1>
+
+
+      <p class="lead">
+
+        I'm a MERN Stack Developer focused on building
+        modern, responsive, and user-friendly web
+        applications. I use MongoDB, Express.js, React,
+        and Node.js to turn ideas into reliable digital
+        solutions and seamless user experiences.
+
+      </p>
+
+
+      <div class="actions">
+
+        <a
+          class="btn primary"
+          href="mailto:akkaraalbin20@gmail.com?subject=Hiring%20Inquiry%20for%20Albin%20A%20S"
+        >
+
+          <i class="bx bx-send"></i>
+
+          Hire Me
+
+        </a>
+
+
+        <a
+          class="btn"
+          href="albin-cv.html"
+        >
+
+          <i class="bx bx-file"></i>
+
+          View CV
+
+        </a>
+
+
+        <a
+          class="btn"
+          href="albin-cv.html"
+          download="Albin-AS-CV.html"
+        >
+
+          <i class="bx bx-download"></i>
+
+          Download
+
+        </a>
+
+      </div>
+
+
+      <div class="social">
+
+
+        <a
+          href="https://www.linkedin.com/in/albin-a-s"
+          target="_blank"
+          rel="noopener"
+          aria-label="LinkedIn"
+        >
+
+          <i class="bx bxl-linkedin"></i>
+
+        </a>
+
+
+        <a
+          href="https://www.instagram.com/_albin_a_s_/"
+          target="_blank"
+          rel="noopener"
+          aria-label="Instagram"
+        >
+
+          <i class="bx bxl-instagram"></i>
+
+        </a>
+
+
+        <a
+          href="https://github.com/albinshanto"
+          target="_blank"
+          rel="noopener"
+          aria-label="GitHub"
+        >
+
+          <i class="bx bxl-github"></i>
+
+        </a>
+
+
+      </div>
+
+    </div>
+
+
+
+    <div class="visual reveal">
+
+      <div class="glow"></div>
+
+
+      <div class="portrait">
+
+        <img
+          src="albin-linkedin.jpeg"
+          alt="Portrait of Albin A S"
+        >
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about">
+
+  <div class="wrap reveal">
+
+
+    <div class="section-head">
+
+
+      <div>
+
+        <div class="kicker">
+          01 / About
+        </div>
+
+
+        <h2>
+
+          More than
+          <br>
+          just code.
+
+        </h2>
+
+      </div>
+
+
+      <p>
+
+        A focused portfolio built around secure
+        systems, practical workflows, and
+        user-focused digital experiences.
+
+      </p>
+
+
+    </div>
+
+
+
+    <div class="about-grid">
+
+
+      <article class="card">
+
+        <p>
+
+          I’m a recently graduated Bachelor of
+          Computer Applications (BCA) student from
+          the School of Technology and Applied
+          Science, Pathanamthitta. As a MERN Stack
+          Developer, I enjoy turning ideas into clean,
+          responsive, and user-friendly web
+          applications.
+
+        </p>
+
+
+        <p>
+
+          My main focus is building practical digital
+          experiences with MongoDB, Express.js,
+          React, and Node.js. I enjoy working across
+          the full stack—from creating interfaces that
+          feel simple and polished to developing
+          reliable application logic.
+
+        </p>
+
+      </article>
+
+
+
+      <article class="card">
+
+        <p>
+
+          I am especially interested in solving
+          real-world problems through technology.
+          My projects include a Zero Trust Network
+          Security System and a Business-to-Business
+          Connect platform, reflecting my interest in
+          secure systems, useful workflows, and
+          thoughtful user experiences.
+
+        </p>
+
+
+        <p>
+
+          I am currently open to opportunities where
+          I can contribute, learn from experienced
+          teams, and continue growing as a full-stack
+          developer.
+
+        </p>
+
+      </article>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================
+     SKILLS
+========================= -->
+
+<section id="skills">
+
+  <div class="wrap reveal">
+
+
+    <div class="section-head">
+
+
+      <div>
+
+        <div class="kicker">
+          02 / Skills
+        </div>
+
+
+        <h2>
+
+          Tools I
+          <br>
+          work with.
+
+        </h2>
+
+      </div>
+
+
+      <p>
+
+        Technologies and tools used to create
+        responsive, user-friendly websites and
+        practical digital solutions.
+
+      </p>
+
+
+    </div>
+
+
+
+    <div class="skills">
+
+      <span class="skill">
+        MongoDB
+      </span>
+
+      <span class="skill">
+        Express.js
+      </span>
+
+      <span class="skill">
+        React
+      </span>
+
+      <span class="skill">
+        Node.js
+      </span>
+
+      <span class="skill">
+        JavaScript
+      </span>
+
+      <span class="skill">
+        HTML
+      </span>
+
+      <span class="skill">
+        CSS
+      </span>
+
+      <span class="skill">
+        Git & GitHub
+      </span>
+
+      <span class="skill">
+        Cybersecurity
+      </span>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================
+     PROJECTS
+========================= -->
+
+<section id="projects">
+
+  <div class="wrap reveal">
+
+
+    <div class="section-head">
+
+
+      <div>
+
+        <div class="kicker">
+          03 / Selected Work
+        </div>
+
+
+        <h2>
+
+          Projects that
+          <br>
+          solve problems.
+
+        </h2>
+
+      </div>
+
+
+      <p>
+
+        A selection of projects that combine
+        secure systems, practical workflows,
+        and user-focused design.
+
+      </p>
+
+
+    </div>
+
+
+
+    <div class="projects">
+
+
+      <!-- PROJECT 1 -->
+
+      <article class="card project">
+
+
+        <div>
+
+          <span class="tag">
+            Cybersecurity
+          </span>
+
+
+          <h3>
+            Zero Trust Network Security System
+          </h3>
+
+
+          <p>
+
+            A security-focused system built around
+            “never trust, always verify.” It validates
+            users and devices before granting access,
+            applies least-privilege controls, and helps
+            protect sensitive network resources from
+            unauthorized access.
+
+          </p>
+
+        </div>
+
+
+        <a
+          class="project-link"
+          href="https://github.com/albinshanto/ZERO-TRUST-NETWORK-SECURITY-ZTNS-.git"
+          target="_blank"
+          rel="noopener"
+        >
+
+          <i class="bx bxl-github"></i>
+
+          View Code ↗
+
+        </a>
+
+
+      </article>
+
+
+
+      <!-- PROJECT 2 -->
+
+      <article class="card project">
+
+
+        <div>
+
+          <span class="tag">
+            Business Platform
+          </span>
+
+
+          <h3>
+            Business-to-Business Connect
+          </h3>
+
+
+          <p>
+
+            A platform designed to help businesses
+            discover, connect, and collaborate with
+            one another. It streamlines professional
+            networking and makes it easier for
+            companies to build partnerships, share
+            opportunities, and grow their reach.
+
+          </p>
+
+        </div>
+
+
+        <a
+          class="project-link"
+          href="https://github.com/albinshanto/BUSINESS-TO-BUSINESS-CONNECT-B2B-"
+          target="_blank"
+          rel="noopener"
+        >
+
+          <i class="bx bxl-github"></i>
+
+          View Code ↗
+
+        </a>
+
+
+      </article>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section id="contact">
+
+  <div class="wrap reveal">
+
+
+    <div class="contact-box">
+
+
+      <div>
+
+        <div class="kicker">
+          04 / Contact
+        </div>
+
+
+        <h3>
+
+          Let's build
+          <br>
+          something useful.
+
+        </h3>
+
+      </div>
+
+
+
+      <div class="contact-list">
+
+
+        <a href="mailto:akkaraalbin20@gmail.com">
+
+          ✉
+          akkaraalbin20@gmail.com
+
+        </a>
+
+
+        <a href="tel:+919744919733">
+
+          ☎
+          +91 97449 19733
+
+        </a>
+
+
+        <a
+          href="https://www.linkedin.com/in/albin-a-s"
+          target="_blank"
+          rel="noopener"
+        >
+
+          ↗
+          linkedin.com/in/albin-a-s
+
+        </a>
+
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+  <div class="wrap">
+
+    © 2026 ALBIN A S.
+    Built with curiosity.
+
+  </div>
+
+</footer>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+const nav =
+  document.querySelector('.nav');
+
+const menu =
+  document.querySelector('.menu-btn');
+
+
+menu?.addEventListener(
+  'click',
+  () => {
+
+    nav.classList.toggle('open');
+
+  }
+);
+
+
+document
+  .querySelectorAll('.links a')
+  .forEach(a => {
+
+    a.addEventListener(
+      'click',
+      () => {
+
+        nav.classList.remove('open');
+
+      }
+    );
+
+  });
+
+
+
+/* =========================
+   DARK / LIGHT MODE
+========================= */
+
+const themeBtn =
+  document.querySelector('#theme');
+
+
+const saved =
+  localStorage.getItem(
+    'portfolio-theme'
+  );
+
+
+if(saved === 'light'){
+
+  document
+    .documentElement
+    .classList
+    .add('light');
+
+}
+
+
+function themeIcon(){
+
+  themeBtn.innerHTML =
+    document
+      .documentElement
+      .classList
+      .contains('light')
+        ? '☾'
+        : '☀';
+
+}
+
+
+themeIcon();
+
+
+themeBtn.addEventListener(
+  'click',
+  () => {
+
+    document
+      .documentElement
+      .classList
+      .toggle('light');
+
+
+    localStorage.setItem(
+
+      'portfolio-theme',
+
+      document
+        .documentElement
+        .classList
+        .contains('light')
+          ? 'light'
+          : 'dark'
+
+    );
+
+
+    themeIcon();
+
+  }
+);
+
+
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+const observer =
+  new IntersectionObserver(
+
+    entries => {
+
+      entries.forEach(e => {
+
+        if(e.isIntersecting){
+
+          e.target
+            .classList
+            .add('show');
+
+        }
+
+      });
+
+    },
+
+    {
+      threshold:.12
+    }
+
+  );
+
+
+document
+  .querySelectorAll('.reveal')
+  .forEach(e =>
+    observer.observe(e)
+  );
+
+
+
+/* =========================
+   ACTIVE NAVIGATION
+========================= */
+
+const sections =
+  [
+    ...document
+      .querySelectorAll(
+        'main section[id]'
+      )
+  ];
+
+
+const navLinks =
+  [
+    ...document
+      .querySelectorAll(
+        '.links a'
+      )
+  ];
+
+
+const activeObserver =
+  new IntersectionObserver(
+
+    entries => {
+
+      entries.forEach(e => {
+
+        if(e.isIntersecting){
+
+          navLinks.forEach(a => {
+
+            a.classList.toggle(
+
+              'active',
+
+              a.getAttribute('href')
+                === '#' + e.target.id
+
+            );
+
+          });
+
+        }
+
+      });
+
+    },
+
+    {
+      rootMargin:
+        '-35% 0px -55% 0px'
+    }
+
+  );
+
+
+sections.forEach(
+  s =>
+    activeObserver.observe(s)
+);
+
+
+</script>
+
+</body>
+</html>
